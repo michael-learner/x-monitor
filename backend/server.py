@@ -366,7 +366,7 @@ async def update_keyword(keyword_id: str, data: KeywordUpdate):
     kw = await db.keywords.find_one({"id": keyword_id}, {"_id": 0})
     if not kw:
         raise HTTPException(status_code=404, detail="Keyword not found")
-    update = {k: v for k, v in data.model_dump().items() if v is not None}
+    update = data.model_dump(exclude_unset=True)
     if update:
         await db.keywords.update_one({"id": keyword_id}, {"$set": update})
     updated = await db.keywords.find_one({"id": keyword_id}, {"_id": 0})
@@ -461,7 +461,7 @@ async def get_settings():
 
 @api_router.put("/settings")
 async def update_settings(data: SettingsUpdate):
-    update = {k: v for k, v in data.model_dump().items() if v is not None}
+    update = data.model_dump(exclude_unset=True)
     if not update:
         raise HTTPException(status_code=400, detail="No fields to update")
     await db.settings.update_one({"id": "default"}, {"$set": update})
