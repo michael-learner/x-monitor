@@ -84,9 +84,24 @@ export default function Dashboard() {
         reports: reportsRes.data.length > 0 ? reportsRes.data[0].total_posts || 0 : 0,
       });
       setPosts(postsRes.data);
-      setLatestReport(reportsRes.data[0] || null);
+      const latestRep = reportsRes.data[0] || null;
+      setLatestReport(latestRep);
       setSchedulerStatus(schedRes.data);
-      setError(null);
+      // Surface Twitter API errors from last report
+      if (latestRep?.errors?.length > 0) {
+        const firstErr = latestRep.errors[0];
+        if (firstErr.includes("401")) {
+          setError("Twitter API: 401 Unauthorized — your Bearer Token is invalid or expired. Please regenerate it in the Twitter Developer Portal and update it in Settings.");
+        } else if (firstErr.includes("403")) {
+          setError("Twitter API: 403 Forbidden — your API access level doesn't support search. Upgrade to Basic tier at developer.twitter.com.");
+        } else if (firstErr.includes("429")) {
+          setError("Twitter API: Rate limit reached. The monitor will retry on the next scheduled run.");
+        } else {
+          setError(`Twitter API error: ${firstErr}`);
+        }
+      } else {
+        setError(null);
+      }
     } catch (e) {
       setError("Failed to load dashboard data.");
     } finally {

@@ -76,6 +76,7 @@ class Report(BaseModel):
     new_posts: int = 0
     summary: str = ""
     email_sent: bool = False
+    errors: List[str] = []
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
 class Settings(BaseModel):
@@ -84,19 +85,24 @@ class Settings(BaseModel):
     email_enabled: bool = True
     email_recipient: str = ""
     schedule_active: bool = True
+    twitter_bearer_token: Optional[str] = None
 
 class SettingsUpdate(BaseModel):
     schedule_time: Optional[str] = None
     email_enabled: Optional[bool] = None
     email_recipient: Optional[str] = None
     schedule_active: Optional[bool] = None
+    twitter_bearer_token: Optional[str] = None
 
 
 # ---- HELPERS ----
 
 async def search_twitter_posts(keyword: str, max_results: int = 10) -> List[dict]:
+    # Allow runtime token override from settings
+    settings_doc = await db.settings.find_one({"id": "default"}, {"_id": 0})
+    bearer = (settings_doc or {}).get("twitter_bearer_token") or TWITTER_BEARER_TOKEN
     try:
-        client = tweepy.Client(bearer_token=TWITTER_BEARER_TOKEN, wait_on_rate_limit=False)
+        client = tweepy.Client(bearer_token=bearer, wait_on_rate_limit=False)
         query = f'{keyword} lang:en -is:retweet'
         tweets = client.search_recent_tweets(
             query=query,
@@ -229,6 +235,7 @@ async def run_monitoring_job(report_type: str = "scheduled") -> dict:
 
     keywords = [k['keyword'] for k in keywords_docs]
     all_new_posts = []
+    job_errors = []
 
     for keyword in keywords:
         try:
@@ -240,9 +247,13 @@ async def run_monitoring_job(report_type: str = "scheduled") -> dict:
                     await db.posts.insert_one(post.model_dump())
                     all_new_posts.append(post.model_dump())
         except HTTPException as e:
+            err_msg = f"[{keyword}] {e.detail}"
             logger.error(f"Error fetching '{keyword}': {e.detail}")
+            job_errors.append(err_msg)
         except Exception as e:
+            err_msg = f"[{keyword}] {str(e)}"
             logger.error(f"Error fetching '{keyword}': {e}")
+            job_errors.append(err_msg)
 
     summary = await generate_ai_summary(all_new_posts, keywords)
 
@@ -254,7 +265,8 @@ async def run_monitoring_job(report_type: str = "scheduled") -> dict:
         total_posts=len(all_new_posts),
         new_posts=len(all_new_posts),
         summary=summary,
-        email_sent=False
+        email_sent=False,
+        errors=job_errors
     )
     await db.reports.insert_one(report.model_dump())
 

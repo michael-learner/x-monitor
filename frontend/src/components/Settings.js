@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { API } from "@/App";
-import { Save, RefreshCw, AlertCircle, CheckCircle, Clock, Mail, Calendar, ToggleLeft, ToggleRight } from "lucide-react";
+import { Save, RefreshCw, AlertCircle, CheckCircle, Clock, Mail, Calendar, ToggleLeft, ToggleRight, KeyRound } from "lucide-react";
 
 export default function Settings() {
   const [settings, setSettings] = useState(null);
@@ -10,6 +10,7 @@ export default function Settings() {
     email_enabled: true,
     email_recipient: "",
     schedule_active: true,
+    twitter_bearer_token: "",
   });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
@@ -28,6 +29,7 @@ export default function Settings() {
         email_enabled: settRes.data.email_enabled ?? true,
         email_recipient: settRes.data.email_recipient || "",
         schedule_active: settRes.data.schedule_active ?? true,
+        twitter_bearer_token: settRes.data.twitter_bearer_token || "",
       });
       setSchedulerInfo(schedRes.data);
     } catch {
@@ -194,6 +196,38 @@ export default function Settings() {
         </div>
 
         {/* Save */}
+        <div className="bg-white border border-[#E5E7EB] p-6">
+          <div className="flex items-center gap-2 mb-5">
+            <div className="w-4 h-4 bg-[#0A0F1A] flex items-center justify-center">
+              <span className="text-white text-[8px] font-black">X</span>
+            </div>
+            <h2 className="text-base font-bold text-[#0A0F1A]" style={{ fontFamily: 'Chivo' }}>
+              Twitter / X API
+            </h2>
+          </div>
+          <div>
+            <label className="block text-xs uppercase tracking-[0.2em] text-[#4B5563] font-medium mb-2">
+              Bearer Token
+            </label>
+            <p className="text-xs text-[#4B5563] mb-3">
+              If the token is invalid (401 error), regenerate it at{" "}
+              <a href="https://developer.twitter.com/en/portal/dashboard" target="_blank" rel="noopener noreferrer" className="text-[#002FA7] underline">
+                developer.twitter.com
+              </a>{" "}
+              and paste the new one here.
+            </p>
+            <input
+              type="password"
+              value={form.twitter_bearer_token}
+              onChange={e => setForm(f => ({ ...f, twitter_bearer_token: e.target.value }))}
+              placeholder="AAAA... (leave blank to use default from config)"
+              data-testid="twitter-token-input"
+              className="w-full px-4 py-2.5 border border-[#E5E7EB] text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#002FA7] focus:border-[#002FA7] font-mono"
+            />
+          </div>
+        </div>
+
+        {/* Save button */}
         <button
           type="submit"
           disabled={saving}
