@@ -1,0 +1,80 @@
+{
+  "theme": "Light",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "vibe": "Authority, clarity, functional, data-forward, objective.",
+  "colors": {
+    "background": "#FFFFFF",
+    "surface": "#F9FAFB",
+    "surface_alt": "#F3F4F6",
+    "primary": "#002FA7",
+    "primary_hover": "#001D6E",
+    "accent_red": "#FF2B2B",
+    "accent_yellow": "#FFD700",
+    "text_primary": "#0A0F1A",
+    "text_secondary": "#4B5563",
+    "border": "#E5E7EB",
+    "border_focus": "#002FA7"
+  },
+  "typography": {
+    "heading_font": "Chivo",
+    "body_font": "IBM Plex Sans",
+    "mono_font": "IBM Plex Mono",
+    "h1": "text-4xl tracking-tight font-black text-[#0A0F1A]",
+    "h2": "text-2xl tracking-tight font-bold text-[#0A0F1A]",
+    "h3": "text-xl tracking-tight font-semibold text-[#0A0F1A]",
+    "body": "text-base leading-relaxed text-[#4B5563]",
+    "label": "text-sm uppercase tracking-[0.2em] font-medium text-[#4B5563]"
+  },
+  "layout_and_spacing": {
+    "system": "The Control Room Grid",
+    "spacing_scale": "p-4, p-6, p-8, gap-4, gap-6",
+    "grid_structure": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4",
+    "alignment": "Left-align dense content, metrics, and inputs. Top navigation with strict left-aligned logo and right-aligned actions.",
+    "container_padding": "px-6 md:px-12 py-8"
+  },
+  "surface_and_components": {
+    "card_style": "Grid Borders (Technical Look): Flat background (bg-white), 1px subtle border (border-[#E5E7EB]), no shadow. On hover, slightly elevate with shadow-sm and border primary.",
+    "header_style": "Solid background (bg-white) with a hard bottom border (border-b border-[#E5E7EB]). No glassmorphism.",
+    "button_primary": "bg-[#002FA7] text-white hover:bg-[#001D6E] font-medium rounded-none lg:rounded-sm px-6 py-2 transition-colors",
+    "button_destructive": "bg-[#FF2B2B]/10 text-[#FF2B2B] hover:bg-[#FF2B2B] hover:text-white transition-colors rounded-none lg:rounded-sm",
+    "inputs": "Shadcn standard but override with square corners (rounded-none), focus:ring-2 focus:ring-[#002FA7] focus:border-[#002FA7]",
+    "badge_active": "bg-[#002FA7]/10 text-[#002FA7] border-0 rounded-none",
+    "badge_paused": "bg-gray-100 text-gray-600 border-0 rounded-none",
+    "ai_summary_panel": "bg-[#F0F4FF] border border-[#002FA7]/20 rounded-none"
+  },
+  "motion_and_interactions": {
+    "hover_states": "Buttons and cards must have background and border color transitions (transition-colors duration-200). Cards elevate slightly (-translate-y-1).",
+    "focus_states": "High contrast focus rings using the primary color.",
+    "list_animations": "Staggered fade-in for posts in the feed."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "usage": "Use consistently for navigation, keyword actions (edit, delete, pause), and post metadata (likes, retweets, time)."
+  },
+  "media_urls": {
+    "avatar": {
+      "url": "https://images.unsplash.com/photo-1570296121313-bcea275c0519?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMHNpbGhvdWV0dGUlMjBhdmF0YXJ8ZW58MHx8fHwxNzc1NjYyNTgwfDA&ixlib=rb-4.1.0&q=85",
+      "description": "User profile avatar for top right corner"
+    },
+    "empty_state_background": {
+      "url": "https://images.unsplash.com/photo-1581682101370-fafc58e0f387?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGdlb21ldHJpYyUyMG1pbmltYWwlMjBhcmNoaXRlY3R1cmV8ZW58MHx8fHwxNzc1NjYyNTc5fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Abstract architecture used as a faint overlay/watermark on empty state screens to avoid plain white backgrounds."
+    }
+  },
+  "pages_and_features": {
+    "Main_Dashboard": "Bento-style layout. Main area (col-span-1 lg:col-span-3) for X Post Feed. Right sidebar (col-span-1 lg:col-span-1) for AI Summary Panel. Top row for Keyword status cards.",
+    "Keywords_Page": "Table or dense list of keywords. Each row has keyword name, match type, active/paused toggle, edit/delete actions.",
+    "Reports_Page": "List of historical reports. Primary button at the top to 'Generate Report Now'.",
+    "Settings_Page": "Clean form layout for email configuration and schedule time. Left-aligned labels, square inputs."
+  },
+  "instructions_to_main_agent": [
+    "Strictly use the defined fonts from Google Fonts in the frontend (.js/.jsx files). Add them to your index.html head.",
+    "Follow the Control Room grid strategy for the dashboard (dense, functional, strict hierarchy).",
+    "Do NOT use gradients or soft colorful shadows. Rely on high-contrast solid colors and thin borders.",
+    "Apply data-testid to all interactive elements for robust testing.",
+    "Use lucide-react icons strictly as requested (no emojis).",
+    "Override default Shadcn rounding to 'rounded-none' or 'rounded-sm' to maintain the Swiss Brutalist/Technical look.",
+    "Ensure all text meets at least 4.5:1 contrast ratio against its background.",
+    "Ensure that frontend files use .js/.jsx extensions since the environment does not use TypeScript."
+  ]
+}
